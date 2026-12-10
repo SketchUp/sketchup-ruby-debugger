@@ -172,11 +172,16 @@ for example:
 rsync -a --delete --exclude 'Versions/*/lib' <new>/Ruby.framework/ ThirdParty/lib/Mac/Ruby.framework/
 ```
 
-Remove `Versions/OLD.Z/`. Before committing, check that git still sees the
-links as links and not as regular files:
+Remove `Versions/OLD.Z/`. Before committing, stage the framework and check
+that git recorded the links as links. `git ls-files -s` reads the index, so an
+unstaged copy still shows the previous modes. Every link in the tree above
+must be mode `120000`. A mode of `100644` on `Ruby`, `Resources`,
+`Versions/Current`, or a `libruby*.dylib` link means git stored that link as a
+regular file:
 
 ```
-git ls-files -s ThirdParty/lib/Mac/Ruby.framework | grep ^120000
+git add ThirdParty/lib/Mac/Ruby.framework
+git ls-files -s ThirdParty/lib/Mac/Ruby.framework
 ```
 
 ### 3. Update the Xcode project
@@ -204,7 +209,8 @@ xcodebuild -scheme SURubyDebugger -configuration Release -derivedDataPath output
 ```
 
 The dylib is written to `Build/output/Build/Products/Release/SURubyDebugger.dylib`
-and copied into `SKETCHUP_APP_PATH`. Use `file` to check the architecture:
+and copied into `SKETCHUP_APP_PATH`. The build commands leave the shell in
+`Build`, so return to the repository root before checking the architecture:
 
 ```
 file Build/output/Build/Products/Release/SURubyDebugger.dylib

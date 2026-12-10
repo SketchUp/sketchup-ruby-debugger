@@ -64,8 +64,10 @@ committing, and never push. The user pushes and opens the PR.
   `DebugServer.vcxproj` does not point at a directory that is not in the new
   headers, such as `x64-mswin64_140`. Do not edit `RUBY_PLATFORM` in
   `config.h` because it uses the same name.
-- On macOS, check `git ls-files -s ThirdParty/lib/Mac/Ruby.framework`. The
-  framework links must have mode `120000`.
+- On macOS, stage `ThirdParty/lib/Mac/Ruby.framework` and then run
+  `git ls-files -s` on it. The command reads the index, so an unstaged copy
+  still shows the previous modes. The framework links must be mode `120000`.
+  A `100644` on those paths means the link was stored as a regular file.
 - Build the platform you're on with the commands from `UPGRADING.md` (Debug
   and Release on Windows). If a build tool is missing, say so and give the
   user the command to run.
