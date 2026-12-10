@@ -56,7 +56,13 @@ committing, and never push. The user pushes and opens the PR.
 ## 4. Verify
 
 - Diff the new headers against the source the user gave you. Ignore line
-  endings (`diff -rq --strip-trailing-cr`) and expect no differences.
+  endings (`diff -rq --strip-trailing-cr`). Expect no differences, except the
+  two changes the guide allows:
+  - On macOS, `ruby/config.h` may be the shim, with the full config moved to
+    `arm64-darwin/ruby/config.h`. Diff that relocated file against the original
+    `ruby/config.h`. The shim must match the one in `UPGRADING.md`.
+  - An `_MSC_VER` guard change, and only when the build failed with
+    `MSC version unmatch`. The commit message has to say why.
 - Search the repository for leftover references to the old version, using the
   real numbers (for example `git grep -nE "ruby320|3\.2\.2"`). The vendored
   Ruby headers can be ignored.
