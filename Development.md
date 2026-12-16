@@ -17,7 +17,23 @@ Override it to install into a different SketchUp, such as a local build:
 
 ### Windows
 
-TODO:
+Open `Build/SURubyDebugger.sln` in Visual Studio 2022 (toolset `v143`), or build
+from a Developer Command Prompt:
+
+    msbuild Build\SURubyDebugger.sln -property:Configuration=Release
+
+The binary will be located under: `Build\x64\Release\SURubyDebugger.dll`
+(`Build\x64\Debug\` for the Debug configuration).
+
+By default the build does not install the DLL. To copy `SURubyDebugger.dll`
+and `SURubyDebugger.pdb` into the SketchUp program directory after each build,
+uncomment the `GOTO CopyFiles` line in `Build/postbuild.bat`. It copies into the
+last folder under `%ProgramW6432%\SketchUp\`, which usually needs elevated
+permissions.
+
+## Upgrading Ruby
+
+See [UPGRADING.md](UPGRADING.md).
 
 ## Releasing
 
